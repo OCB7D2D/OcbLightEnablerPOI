@@ -1,4 +1,4 @@
-# OCB Light Enabler POI Mod - 7 Days to Die (V2.1) Addon
+# OCB Light Enabler POI Mod - 7 Days to Die (V3.4) Addon
 
 A silly mod to allow anyone to toggle any poi light ¯\\_(ツ)_/¯
 
@@ -15,6 +15,11 @@ Otherwise please use one of the [official releases][2] here.
 Only clone or download the repo if you know what you do!
 
 ## Changelog
+
+### Version 0.5.0
+
+- Update for 7D2D V3.4 (b10)
+- Fix Harmony light activation patch for 7D2D V3.4
 
 ### Version 0.4.0
 

@@ -1,7 +1,7 @@
 ﻿using System.Reflection;
 using HarmonyLib;
 
-public class OcbPrettyGrass : IModApi
+public class OcbLightEnabledPOI : IModApi
 {
 
     public void InitMod(Mod mod)
@@ -35,7 +35,6 @@ public class OcbPrettyGrass : IModApi
             WorldBase _world,
             BlockValue _blockValue,
             EntityAlive _entityFocusing,
-            BlockActivationCommand[] ___cmds,
             ref string __result)
         {
             // Use regular code for editor
@@ -57,15 +56,13 @@ public class OcbPrettyGrass : IModApi
             BlockLight __instance,
             string _commandName,
             WorldBase _world,
-            int _cIdx,
             Vector3i _blockPos,
             BlockValue _blockValue,
             ref bool __result)
         {
-            if (_commandName == "light")
+            if (!_world.IsEditor() && _commandName == "light")
             {
-                FnUpdateLightState.Invoke(__instance, new object[] { _world, _cIdx, _blockPos, _blockValue, true, false });
-                __result = true;
+                __result = (bool)FnUpdateLightState.Invoke(__instance, new object[] { _world, _blockPos, _blockValue, true, false });
                 return false;
             }
             return true;
