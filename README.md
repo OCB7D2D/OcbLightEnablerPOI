@@ -16,7 +16,7 @@ Only clone or download the repo if you know what you do!
 
 ## Changelog
 
-### Unreleased
+### Version 0.5.0
 
 - Fix light activation with reordered commands or missing activation data
 - Update for 7D2D V3.4 (b10)
