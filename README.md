@@ -1,4 +1,4 @@
-# OCB Light Enabler POI Mod - 7 Days to Die (V2.1) Addon
+# OCB Light Enabler POI Mod - 7 Days to Die (V3.4) Addon
 
 A silly mod to allow anyone to toggle any poi light ¯\\_(ツ)_/¯
 
@@ -32,7 +32,6 @@ Only clone or download the repo if you know what you do!
 ### Version 0.1.1
 
 - Ensure editor options aren't shown
-- Fix and improve MSVC project files
 
 ### Version 0.1.0
 
