@@ -22,8 +22,16 @@ public class OcbLightEnabledPOI : IModApi
         {
             // Use regular code for editor
             if (_world.IsEditor()) return;
-            if (__result.Length == 0) return;
-            __result[0].enabled = true;
+            if (__result == null) return;
+            for (int i = 0; i < __result.Length; i++)
+            {
+                if (__result[i].text == "light" ||
+                    __result[i].eventName == "light")
+                {
+                    __result[i].enabled = true;
+                    break;
+                }
+            }
         }
     }
 
@@ -39,7 +47,10 @@ public class OcbLightEnabledPOI : IModApi
         {
             // Use regular code for editor
             if (_world.IsEditor()) return true;
-            PlayerActionsLocal playerInput = ((EntityPlayerLocal)_entityFocusing).playerInput;
+            EntityPlayerLocal player = _entityFocusing as EntityPlayerLocal;
+            if (player == null) return true;
+            PlayerActionsLocal playerInput = player.playerInput;
+            if (playerInput == null) return true;
             string str = playerInput.Activate.GetBindingXuiMarkupString() + playerInput.PermanentActions.Activate.GetBindingXuiMarkupString();
             __result = (_blockValue.meta & 2) != 0 ? string.Format(Localization.Get("useSwitchLightOff"), str) : string.Format(Localization.Get("useSwitchLightOn"), str);
             return false;

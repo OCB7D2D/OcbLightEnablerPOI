@@ -18,6 +18,7 @@ Only clone or download the repo if you know what you do!
 
 ### Unreleased
 
+- Fix light activation with reordered commands or missing activation data
 - Update for 7D2D V3.4 (b10)
 - Fix Harmony light activation patch for 7D2D V3.4
 
