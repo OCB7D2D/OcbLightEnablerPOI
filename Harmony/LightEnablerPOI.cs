@@ -1,12 +1,12 @@
 ﻿using System.Reflection;
 using HarmonyLib;
 
-public class OcbPrettyGrass : IModApi
+public class OcbLightEnabledPOI : IModApi
 {
 
     public void InitMod(Mod mod)
     {
-        Log.Out("OCB Harmony Patch: " + GetType().ToString());
+        Log.Out("[OcbLightEnablerPOI] OCB Harmony Patch: " + GetType().ToString());
         Harmony harmony = new Harmony(GetType().ToString());
         harmony.PatchAll(Assembly.GetExecutingAssembly());
     }
@@ -35,7 +35,6 @@ public class OcbPrettyGrass : IModApi
             WorldBase _world,
             BlockValue _blockValue,
             EntityAlive _entityFocusing,
-            BlockActivationCommand[] ___cmds,
             ref string __result)
         {
             // Use regular code for editor
@@ -51,21 +50,18 @@ public class OcbPrettyGrass : IModApi
     [HarmonyPatch("OnBlockActivated")]
     public class BlockLight_OnBlockActivated
     {
-        static MethodInfo FnUpdateLightState = AccessTools.Method(typeof(BlockLight), "updateLightState");
-
         static bool Prefix(
             BlockLight __instance,
             string _commandName,
             WorldBase _world,
-            int _cIdx,
             Vector3i _blockPos,
             BlockValue _blockValue,
             ref bool __result)
         {
-            if (_commandName == "light")
+            if (!_world.IsEditor() && _commandName == "light")
             {
-                FnUpdateLightState.Invoke(__instance, new object[] { _world, _cIdx, _blockPos, _blockValue, true, false });
-                __result = true;
+                __result = __instance.updateLightState(
+                    _world, _blockPos, _blockValue, true, false);
                 return false;
             }
             return true;
